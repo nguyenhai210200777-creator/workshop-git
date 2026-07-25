@@ -1,0 +1,256 @@
+﻿=========================================
+SHEET: Sheet1
+=========================================
+STT	Quyền	Tên Chức Năng	Mô Tả			
+1	Khách hàng
+Vãng lai	Xem trang chủ	- Hiển thị banner giới thiệu khách sạn.
+- Hiển thị thông tin giới thiệu, dịch vụ và tiện ích nổi bật.
+- Hiển thị các chương trình khuyến mãi đang áp dụng.
+- Hiển thị các phòng nổi bật và phòng được đặt nhiều.
+- Hiển thị thông tin liên hệ, địa chỉ và bản đồ khách sạn.			
+		Xem danh sách phòng	- Hiển thị tất cả các phòng đang kinh doanh.
+- Hiển thị hình ảnh đại diện của từng phòng.
+- Hiển thị tên phòng, loại phòng, giá theo đêm.
+- Hiển thị sức chứa, số giường và trạng thái còn phòng.
+- Cho phép chuyển sang xem chi tiết từng phòng.			
+		Xem chi tiết phòng	- Hiển thị đầy đủ thông tin của phòng.
+- Hiển thị nhiều hình ảnh thực tế của phòng.
+- Hiển thị mô tả, diện tích và sức chứa tối đa.
+- Hiển thị các tiện nghi đi kèm của phòng.
+- Hiển thị giá phòng và chính sách hủy phòng.
+- Hiển thị đánh giá, bình luận và số sao của khách hàng đã lưu trú.
+			
+		Tìm kiếm phòng	- Tìm kiếm theo ngày nhận phòng và ngày trả phòng.
+- Tìm kiếm theo số lượng khách lưu trú.
+- Tìm kiếm theo loại phòng.
+- Tìm kiếm theo khoảng giá mong muốn.
+- Lọc phòng theo giá, số giường, tiện nghi và trạng thái còn phòng.
+- Hiển thị danh sách phòng phù hợp với điều kiện tìm kiếm.
+			
+		Kiểm tra phòng trống	- Kiểm tra số lượng phòng còn trống theo thời gian khách chọn.
+- Hiển thị các phòng còn khả dụng để đặt.
+- Thông báo khi phòng đã được đặt hết.
+- Cập nhật kết quả theo thời gian thực khi có thay đổi.			
+		Xem đánh giá	- Hiển thị danh sách đánh giá của khách hàng đã lưu trú.
+- Hiển thị điểm đánh giá (1–5 sao).
+- Hiển thị nội dung bình luận và thời gian đánh giá.
+- Hiển thị điểm đánh giá trung bình của từng phòng.
+- Cho phép sắp xếp đánh giá theo mới nhất hoặc điểm cao nhất.			
+		Đăng ký tài khoản	- Cho phép nhập họ tên, email, số điện thoại và mật khẩu.
+- Kiểm tra email hoặc số điện thoại đã tồn tại hay chưa.
+- Kiểm tra tính hợp lệ của các thông tin nhập vào.
+- Tạo tài khoản mới sau khi đăng ký thành công.
+- Thông báo kết quả đăng ký cho người dùng.			
+		Đăng nhập	- Cho phép đăng nhập bằng email hoặc tên đăng nhập và mật khẩu.
+- Kiểm tra thông tin đăng nhập.
+- Chuyển người dùng đến trang phù hợp sau khi đăng nhập thành công.
+- Hiển thị thông báo khi đăng nhập thất bại.
+- Ghi nhớ phiên đăng nhập (nếu người dùng lựa chọn).			
+		Liên hệ	- Cho phép gửi câu hỏi hoặc yêu cầu hỗ trợ đến khách sạn.
+- Nhập họ tên, email, số điện thoại và nội dung liên hệ.
+- Gửi góp ý hoặc phản hồi về dịch vụ.
+- Gửi khiếu nại hoặc yêu cầu tư vấn.
+- Thông báo gửi liên hệ thành công sau khi hoàn tất.			
+2	Chức năng
+dành cho
+khách hàng	Đặt Phòng	Cho phép lựa chọn phòng, nhập thông tin người đặt, thời gian lưu trú, số lượng khách và xác nhận đặt phòng.
+- Cho phép khách hàng lựa chọn phòng phù hợp.
+- Nhập thông tin người đặt phòng (họ tên, số điện thoại, email).
+- Chọn ngày nhận phòng, ngày trả phòng và số lượng khách lưu trú.
+- Kiểm tra tình trạng phòng còn trống trước khi xác nhận.
+- Hiển thị tổng chi phí dự kiến và các chính sách áp dụng.
+- Xác nhận đặt phòng và tạo đơn đặt phòng với mã đặt phòng riêng.			
+		Xem Lịch Sử Đặt Phòng	Hiển thị danh sách các đơn đặt phòng trước đây và hiện tại cùng trạng thái của từng đơn.
+- Hiển thị danh sách tất cả các đơn đặt phòng của khách hàng.
+- Hiển thị mã đặt phòng, ngày đặt, thời gian lưu trú và tổng tiền.
+- Hiển thị trạng thái từng đơn (Chờ xác nhận, Đã xác nhận, Đã thanh toán, Đã hủy, Hoàn thành...).
+- Cho phép tìm kiếm hoặc lọc lịch sử đặt phòng theo thời gian hoặc trạng thái.			
+		Xem Chi Tiết Đơn Đặt	Hiển thị đầy đủ thông tin của đơn đặt như mã đặt phòng, phòng đã chọn, thời gian lưu trú, tổng tiền và trạng thái thanh toán.
+- Hiển thị đầy đủ thông tin đơn đặt phòng.
+- Hiển thị thông tin phòng đã đặt, số lượng khách và thời gian lưu trú.
+- Hiển thị tổng tiền, số tiền đã thanh toán và số tiền còn lại.
+- Hiển thị trạng thái thanh toán và trạng thái đơn đặt phòng.
+- Hiển thị các yêu cầu đặc biệt (nếu có).			
+		Hủy Đặt Phòng	Cho phép khách hàng hủy đơn đặt phòng khi vẫn còn trong thời gian được phép theo chính sách của khách sạn.
+ hủy phòng khi khách hàng đặt( trạng thái chờ xác nhận, ks đã xác nhận giữ giường, chờ thanh toán, đã thanh toán 1 phần, đã thanh toán đủ, hủy thì hiện đã hủy 
+- Cho phép khách hàng hủy đơn đặt phòng khi còn trong thời gian được phép theo chính sách khách sạn.
+- Chỉ cho phép hủy khi đơn ở các trạng thái: Chờ xác nhận, Đã xác nhận giữ phòng, Chờ thanh toán, Đã thanh toán một phần, Đã thanh toán đủ (nếu đáp ứng chính sách hủy).
+- Yêu cầu khách hàng xác nhận trước khi hủy.
+- Cập nhật trạng thái đơn thành Đã hủy sau khi hủy thành công.
+- Tự động xử lý hoàn tiền (nếu có) theo chính sách của khách sạn.
+- Gửi thông báo xác nhận hủy phòng đến khách hàng.			
+		Quản Lý Thông Tin Cá Nhân 	Cho phép cập nhật họ tên, email, số điện thoại, địa chỉ và ảnh đại diện của tài khoản.
+- Xem thông tin tài khoản hiện tại.
+- Cập nhật họ tên, email, số điện thoại và địa chỉ.
+- Thay đổi ảnh đại diện.
+- Kiểm tra tính hợp lệ của dữ liệu trước khi lưu.
+- Lưu lại lịch sử cập nhật thông tin (nếu hệ thống hỗ trợ).			
+		Đổi Mật Khẩu	Cho phép thay đổi mật khẩu để tăng tính bảo mật cho tài khoản.
+- Yêu cầu nhập mật khẩu hiện tại để xác thực.
+- Nhập mật khẩu mới và xác nhận mật khẩu mới.
+- Kiểm tra độ mạnh của mật khẩu.
+- Thông báo khi đổi mật khẩu thành công.
+- Yêu cầu đăng nhập lại sau khi đổi mật khẩu (nếu cần).			
+		Đăng Xuất	Cho phép khách hàng đăng xuất khỏi hệ thống sau khi hoàn tất các thao tác. Sau khi đăng xuất, hệ thống xóa phiên đăng nhập (Session/Token), 
+chuyển người dùng về trang chủ hoặc trang .Đăng nhập và yêu cầu đăng nhập lại nếu muốn sử dụng các chức năng dành cho khách hàng.
+- Cho phép khách hàng đăng xuất khỏi hệ thống.
+- Xóa Session hoặc Token đăng nhập hiện tại.
+- Đảm bảo tài khoản không thể tiếp tục sử dụng nếu chưa đăng nhập lại.
+- Chuyển người dùng về trang chủ hoặc trang đăng nhập.
+- Bảo vệ an toàn thông tin tài khoản trên thiết bị dùng chung.			
+		Đánh Giá Phòng 	Sau khi hoàn tất lưu trú, khách hàng có thể chấm điểm và viết nhận xét về phòng cũng như chất lượng dịch vụ.
+- Chỉ cho phép đánh giá sau khi hoàn tất thời gian lưu trú.
+- Chấm điểm phòng theo thang điểm (ví dụ: 1–5 sao).
+- Viết nhận xét về phòng và chất lượng dịch vụ.
+- Có thể đính kèm hình ảnh thực tế (nếu hệ thống hỗ trợ).
+- Hiển thị đánh giá sau khi được kiểm duyệt (nếu có).			
+		Lưu Phòng Yêu Thích	Cho phép lưu các phòng yêu thích để dễ dàng đặt lại trong những lần sau.
+- Thêm phòng vào danh sách yêu thích.
+- Xóa phòng khỏi danh sách yêu thích.
+- Hiển thị danh sách các phòng đã lưu.
+- Hỗ trợ đặt phòng nhanh từ danh sách yêu thích.
+- Đồng bộ dữ liệu yêu thích với tài khoản khách hàng.			
+		Nhận Thông báo	Nhận thông báo xác nhận đặt phòng, thanh toán thành công, thay đổi trạng thái đơn hoặc chương trình khuyến mãi
+Nhận thông báo xác nhận đặt phòng thành công.
+- Nhận thông báo thanh toán thành công hoặc thất bại.
+- Nhận thông báo khi trạng thái đơn đặt phòng thay đổi.
+- Nhận thông báo nhắc lịch nhận phòng hoặc trả phòng.
+- Nhận thông báo về chương trình khuyến mãi và ưu đãi mới.
+- Cho phép đánh dấu đã đọc hoặc xóa thông báo.			
+3	Chức năng
+dành cho
+nhân viên	Đăng nhập hệ thống	Đăng nhập bằng tài khoản do quản lý cấp để sử dụng các chức năng nghiệp vụ.
+- Cho phép nhân viên đăng nhập bằng tài khoản được quản lý cấp.
+- Xác thực tên đăng nhập và mật khẩu.
+- Phân quyền theo vai trò sau khi đăng nhập.
+- Ghi nhận thời gian đăng nhập.
+- Hiển thị thông báo khi đăng nhập thành công hoặc thất bại.			
+		Quản lý đơn đặt phòng	Tiếp nhận đơn đặt, xác nhận đặt phòng, cập nhật trạng thái chờ xác nhận, đã xác nhận, đã hủy hoặc hoàn thành.
+- Tiếp nhận đơn đặt phòng từ khách hàng.
+- Kiểm tra thông tin đặt phòng và tình trạng phòng.
+- Xác nhận hoặc từ chối đơn đặt phòng.
+- Cập nhật trạng thái đơn: Chờ xác nhận, Đã xác nhận, Chờ thanh toán, Đã thanh toán, Đã hủy, Hoàn thành.
+- Ghi chú các yêu cầu đặc biệt của khách hàng (nếu có).			
+		Check-in	Xác nhận khách đã đến nhận phòng, cập nhật thời gian nhận phòng và chuyển trạng thái phòng sang đang sử dụng.
+- Xác nhận khách đã đến nhận phòng.
+- Kiểm tra thông tin đặt phòng và giấy tờ tùy thân.
+- Cập nhật thời gian nhận phòng thực tế.
+- Chuyển trạng thái phòng sang Đang sử dụng.
+- Ghi nhận số lượng khách thực tế nhận phòng.			
+		Check-out	Xác nhận khách trả phòng, cập nhật thời gian trả phòng, tính chi phí phát sinh và chuyển trạng thái phòng về còn trống.
+- Xác nhận khách trả phòng.
+- Cập nhật thời gian trả phòng thực tế.
+- Kiểm tra các dịch vụ đã sử dụng.
+- Kiểm tra tình trạng phòng sau khi khách trả.
+- Chuyển trạng thái phòng sang Cần vệ sinh hoặc Còn trống sau khi hoàn tất kiểm tra.
+- Hoàn tất đơn đặt phòng.			
+		Quản lý tình trạng phòng	Cập nhật trạng thái phòng như còn trống, đã đặt, đang sử dụng, đang vệ sinh hoặc đang bảo trì.
+- Cập nhật trạng thái của từng phòng.
+- Các trạng thái gồm: Còn trống, Đã đặt, Đang sử dụng, Đang vệ sinh, Đang bảo trì.
+- Theo dõi số lượng phòng còn trống theo từng loại phòng.
+- Cập nhật tình trạng ngay khi có Check-in hoặc Check-out.			
+		Quản lý thanh toán	Kiểm tra trạng thái thanh toán, xác nhận các giao dịch thành công hoặc ghi nhận thanh toán trực tiếp tại quầy.
+- Kiểm tra trạng thái thanh toán của đơn đặt phòng.
+- Xác nhận thanh toán trực tuyến hoặc thanh toán tại quầy.
+- Ghi nhận số tiền đã thanh toán và số tiền còn lại.
+- Hỗ trợ thanh toán một phần hoặc toàn bộ.
+- Cập nhật trạng thái thanh toán sau mỗi giao dịch.			
+		Quản lý dịch vụ phát sinh	Ghi nhận các dịch vụ khách sử dụng như ăn uống, giặt là, thuê xe, minibar... để tính vào hóa đơn.
+- Thêm các dịch vụ khách sử dụng trong thời gian lưu trú (ăn uống, giặt là, minibar, đưa đón...).
+- Cập nhật số lượng và giá dịch vụ.
+- Tính tổng chi phí phát sinh.
+- Tự động cộng chi phí vào hóa đơn khi Check-out.
+- Cho phép chỉnh sửa hoặc xóa dịch vụ khi cần.			
+		In hóa đơn	In hóa đơn thanh toán hoặc phiếu xác nhận đặt phòng cho khách hàng.
+- Tạo hóa đơn thanh toán cho khách hàng.
+- Hiển thị tiền phòng, dịch vụ phát sinh, thuế và giảm giá (nếu có).
+- Hiển thị số tiền đã thanh toán và số tiền còn phải thanh toán.
+- In hoặc xuất hóa đơn dưới dạng PDF.
+- Lưu lịch sử hóa đơn trong hệ thống.			
+		Hỗ trợ khách hàng	Tiếp nhận yêu cầu đổi phòng, gia hạn thời gian lưu trú hoặc giải đáp các thắc mắc của khách hàng.
+- Tiếp nhận yêu cầu đổi phòng.
+- Tiếp nhận yêu cầu gia hạn thời gian lưu trú.
+- Giải đáp các thắc mắc và hỗ trợ khách hàng trong quá trình lưu trú.
+- Ghi nhận các phản ánh hoặc khiếu nại.
+- Cập nhật kết quả xử lý yêu cầu.			
+		Hủy đặt phòng	Huỷ phòng do nhân viên phải nhập lý do hủy và chỉ hủy khi khách yêu cầu hủy hay khách không
+đến lúc thời hạn, chỉ hoàn tiền 100% khi hủy trong thời gian 24 giờ, 50% trong 3 ngày, quá 3 ngày bay
+- Tiếp nhận yêu cầu hủy phòng từ khách hàng.
+- Kiểm tra điều kiện hủy theo chính sách khách sạn.
+- Cập nhật trạng thái đơn thành Đã hủy.
+- Tính phí hủy (nếu có) theo thời điểm hủy.
+- Thực hiện hoàn tiền theo chính sách (ví dụ: hoàn 100% khi hủy đúng thời hạn, hoàn một phần hoặc không hoàn khi hủy muộn).
+- Gửi thông báo xác nhận hủy phòng cho khách hàng.			
+		Xem lịch đặt phòng	Theo dõi lịch sử và lịch đặt của từng phòng để tránh trùng lịch đặt.
+- Hiển thị lịch đặt phòng theo ngày, tuần hoặc tháng.
+- Theo dõi tình trạng đặt phòng của từng phòng.
+- Hiển thị thời gian Check-in và Check-out.
+- Hỗ trợ tìm kiếm theo phòng, khách hàng hoặc thời gian.
+- Giúp tránh trùng lịch đặt phòng và hỗ trợ sắp xếp phòng hợp lý.			
+4	Chức năng
+dành cho
+quản lý	Quản lý danh mục phòng	- Thêm mới loại phòng (Standard, Deluxe, Suite, Family...).
+- Chỉnh sửa thông tin loại phòng.
+- Xóa loại phòng khi không còn sử dụng.
+- Cập nhật mô tả, tiện nghi và sức chứa của từng loại phòng.
+- Thiết lập giá cho từng loại phòng.			
+		Quản lý phòng	- Thêm mới phòng vào hệ thống.
+- Chỉnh sửa thông tin phòng như số phòng, loại phòng, giá, hình ảnh, diện tích và sức chứa.
+- Cập nhật trạng thái phòng (Còn trống, Đã đặt, Đang sử dụng, Đang vệ sinh, Bảo trì...).
+- Xóa hoặc ngừng kinh doanh phòng khi cần.
+- Quản lý hình ảnh và tiện nghi của từng phòng.			
+		Quản lý đơn đặt phòng	- Theo dõi toàn bộ đơn đặt phòng của khách hàng.
+- Tìm kiếm đơn theo mã đơn, khách hàng hoặc thời gian.
+- Cập nhật trạng thái đơn đặt phòng.
+- Xử lý các trường hợp đổi phòng, gia hạn hoặc hủy phòng.
+- Xem chi tiết thông tin từng đơn đặt phòng.			
+		Quản lý người dùng	- Thêm mới tài khoản khách hàng và nhân viên.
+- Chỉnh sửa thông tin người dùng.
+- Khóa hoặc mở khóa tài khoản.
+- Đặt lại mật khẩu khi cần thiết.
+- Tìm kiếm và quản lý danh sách người dùng.			
+		Phân quyền	- Gán vai trò cho từng tài khoản (Quản lý, Nhân viên, Khách hàng).
+- Thiết lập quyền truy cập theo từng chức năng.
+- Chỉnh sửa hoặc thu hồi quyền khi cần.
+- Kiểm soát quyền truy cập nhằm đảm bảo an toàn dữ liệu.
+- Ghi nhận lịch sử thay đổi quyền (nếu hệ thống hỗ trợ).			
+		Quản lý bình luận	- Xem danh sách bình luận và đánh giá của khách hàng.
+- Kiểm duyệt nội dung trước khi hiển thị (nếu áp dụng).
+- Ẩn hoặc xóa bình luận vi phạm quy định.
+- Phản hồi bình luận của khách hàng.
+- Theo dõi lịch sử xử lý bình luận.			 
+		Quản lý khuyến mãi	- Tạo chương trình khuyến mãi mới.
+- Chỉnh sửa hoặc xóa chương trình khuyến mãi.
+- Tạo mã giảm giá và thiết lập điều kiện áp dụng.
+- Quy định thời gian bắt đầu và kết thúc chương trình.
+- Theo dõi hiệu quả sử dụng mã khuyến mãi.			
+		Quản lý dịch vụ	- Thêm mới dịch vụ đi kèm (ăn sáng, spa, giặt là, đưa đón sân bay...).
+- Chỉnh sửa thông tin và giá dịch vụ.
+- Xóa dịch vụ không còn sử dụng.
+- Quản lý danh mục dịch vụ.
+- Thiết lập trạng thái hoạt động của từng dịch vụ.			
+		Quản lý thanh toán	- Theo dõi tất cả các giao dịch thanh toán.
+- Kiểm tra trạng thái thanh toán của từng đơn.
+- Xác nhận thanh toán trực tuyến hoặc tại quầy.
+- Quản lý hoàn tiền khi hủy phòng theo chính sách.
+- Xem lịch sử giao dịch thanh toán.			
+		Thống kê doanh thu	- Thống kê doanh thu theo ngày, tháng và năm.
+- Thống kê doanh thu theo từng loại phòng.
+- Thống kê doanh thu từ các dịch vụ phát sinh.
+- Thống kê tỷ lệ lấp đầy phòng.
+- Xuất báo cáo doanh thu dưới dạng Excel hoặc PDF.			
+		Thống kê khách hàng	- Thống kê số lượng khách hàng mới.
+- Thống kê khách hàng thân thiết.
+- Thống kê khách hàng có số lần đặt phòng nhiều nhất.
+- Thống kê tổng lượt lưu trú.
+- Phân tích xu hướng đặt phòng của khách hàng.			
+		Quản lý nhật ký hệ thống	- Ghi nhận lịch sử đăng nhập và đăng xuất.
+- Ghi nhận các thao tác thêm, sửa, xóa dữ liệu.
+- Theo dõi các lỗi phát sinh trong hệ thống.
+- Hỗ trợ kiểm tra và truy vết khi có sự cố.
+- Lưu nhật ký phục vụ kiểm tra và bảo mật.			
+		Cấu hình hệ thống	- Thiết lập thông tin khách sạn (tên, địa chỉ, liên hệ).
+- Thiết lập thời gian Check-in và Check-out.
+- Cấu hình chính sách đặt phòng và hủy phòng.
+- Thiết lập phương thức thanh toán được hỗ trợ.
+- Cấu hình thông báo, email và các tham số chung của hệ thống.			

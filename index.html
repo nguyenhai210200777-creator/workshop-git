@@ -1,13 +1,1308 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Luxury Hotel & Spa - Hệ Thống Đặt Phòng Trực Tuyến</title>
+  <meta name="description" content="Hệ thống đặt phòng khách sạn trực tuyến sang trọng và tiện nghi. Đặt phòng nhanh chóng, trải nghiệm dịch vụ đẳng cấp 5 sao tại Aura Luxury Hotel.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+  
+  <!-- ChartJS for Admin Analytics Dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>Workshop</h1>
-    <h2>1-6-2026</h2>
-<p>Welcome to the workshop!</p>
+
+  <!-- Toast Notification Hub -->
+  <div id="toast-container"></div>
+
+  <!-- Central SPA Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-hotel"></i>
+        <span>Aura Luxury</span>
+      </div>
+      
+      <!-- Dynamic Navigation Menu -->
+      <ul class="sidebar-menu" id="nav-menu">
+        <!-- Guest Links (Always Visible) -->
+        <li>
+          <a class="sidebar-link active" data-target="home">
+            <i class="fa-solid fa-house"></i>
+            <span>Trang Chủ</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" data-target="rooms">
+            <i class="fa-solid fa-bed"></i>
+            <span>Danh Sách Phòng</span>
+          </a>
+        </li>
+        
+        <!-- Customer Portal Links (Hidden for Guest/Staff/Admin) -->
+        <li class="customer-only" style="display: none;">
+          <a class="sidebar-link" data-target="customer-dashboard">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Bảng Điều Khiển</span>
+          </a>
+        </li>
+        <li class="customer-only" style="display: none;">
+          <a class="sidebar-link" data-target="favorites">
+            <i class="fa-solid fa-heart"></i>
+            <span>Yêu Thích</span>
+          </a>
+        </li>
+        <li class="customer-only" style="display: none;">
+          <a class="sidebar-link" data-target="history">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Lịch Sử Đặt Phòng</span>
+          </a>
+        </li>
+        <li class="customer-only" style="display: none;">
+          <a class="sidebar-link" data-target="profile">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Hồ Sơ Cá Nhân</span>
+          </a>
+        </li>
+
+        <!-- Staff Operations Links (Hidden for Guest/Customer/Admin) -->
+        <li class="staff-only" style="display: none;">
+          <a class="sidebar-link" data-target="staff-dashboard">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Xử Lý Đặt Phòng</span>
+          </a>
+        </li>
+        <li class="staff-only" style="display: none;">
+          <a class="sidebar-link" data-target="staff-matrix">
+            <i class="fa-solid fa-border-all"></i>
+            <span>Trạng Thái Phòng</span>
+          </a>
+        </li>
+        <li class="staff-only" style="display: none;">
+          <a class="sidebar-link" data-target="staff-calendar">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Lịch Đặt Phòng</span>
+          </a>
+        </li>
+
+        <!-- Admin Manager Links (Hidden for Guest/Customer/Staff) -->
+        <li class="admin-only" style="display: none;">
+          <a class="sidebar-link" data-target="admin-dashboard">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Thống Kê Báo Cáo</span>
+          </a>
+        </li>
+        <li class="admin-only" style="display: none;">
+          <a class="sidebar-link" data-target="admin-rooms">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Quản Lý Phòng</span>
+          </a>
+        </li>
+        <li class="admin-only" style="display: none;">
+          <a class="sidebar-link" data-target="admin-services">
+            <i class="fa-solid fa-bell-concierge"></i>
+            <span>Quản Lý Dịch Vụ</span>
+          </a>
+        </li>
+        <li class="admin-only" style="display: none;">
+          <a class="sidebar-link" data-target="admin-users">
+            <i class="fa-solid fa-users"></i>
+            <span>Quản Lý Thành Viên</span>
+          </a>
+        </li>
+        <li class="admin-only" style="display: none;">
+          <a class="sidebar-link" data-target="admin-settings">
+            <i class="fa-solid fa-gears"></i>
+            <span>Cấu Hình Hệ Thống</span>
+          </a>
+        </li>
+        <li class="admin-only" style="display: none;">
+          <a class="sidebar-link" data-target="admin-logs">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>Nhật Ký Audit</span>
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Sidebar Footer (Auth Control / Session Profile) -->
+      <div class="sidebar-footer">
+        <!-- Guest Display -->
+        <div id="sidebar-auth-guest" style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn-primary" onclick="window.location.hash = '#/auth-login'"><i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập</button>
+        </div>
+        <!-- Logged-in User Profile -->
+        <div id="sidebar-profile-card" class="sidebar-profile" style="display: none;">
+          <img id="sidebar-avatar" src="" alt="Avatar">
+          <div class="sidebar-profile-info">
+            <h4 id="sidebar-username">Khách Hàng</h4>
+            <p id="sidebar-role" style="text-transform: capitalize;">Thành viên</p>
+          </div>
+          <button class="nav-icon-btn" onclick="app.logout()" style="margin-left: auto;" title="Đăng xuất">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main View Panel -->
+    <main class="main-content">
+      
+      <!-- Top Navigation Header -->
+      <header class="top-nav">
+        <div>
+          <h2 id="top-nav-title">Chào mừng đến với Aura Luxury</h2>
+        </div>
+        <div class="nav-actions">
+          <!-- Light/Dark Mode Switcher -->
+          <button class="theme-toggle-btn" id="theme-toggle" title="Đổi giao diện">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          
+          <!-- Notifications Bell -->
+          <div style="position: relative;" id="notif-bell-container" class="customer-only">
+            <button class="nav-icon-btn" id="notif-bell-btn">
+              <i class="fa-solid fa-bell"></i>
+              <span id="notif-count" style="display:none; position:absolute; top:-4px; right:-4px; background:var(--color-maintenance); color:white; font-size:0.7rem; padding:2px 6px; border-radius:50%;">0</span>
+            </button>
+            <!-- Dropdown Menu -->
+            <div id="notif-dropdown" class="glass-card" style="display:none; position:absolute; right:0; top:48px; width:300px; z-index:100; max-height:400px; overflow-y:auto; padding:16px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+                <h4 style="font-size:0.9rem;">Thông Báo</h4>
+                <a href="javascript:void(0)" onclick="app.clearNotifications()" style="font-size:0.8rem; color:var(--primary);">Đánh dấu đã đọc</a>
+              </div>
+              <div id="notif-list-dropdown" style="display:flex; flex-direction:column; gap:8px;">
+                <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">Không có thông báo mới.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Sections -->
+
+      <!-- 1. HOMEPAGE VIEW -->
+      <section id="view-home" class="page-section active">
+        <!-- Hero Banner Section -->
+        <div class="hero" id="home-hero-bg">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span style="letter-spacing: 0.2em; font-weight: 700; color: var(--accent); font-size: 0.9rem;">KHÁCH SẠN & SPA NGHỈ DƯỠNG NỔI TIẾNG</span>
+            <h1>Khám Phá Nghệ Thuật Sống Đẳng Cấp</h1>
+            <p>Trải nghiệm kỳ nghỉ hoàn hảo với những căn phòng sang trọng bậc nhất, tiện ích 5 sao và chính sách dịch vụ tận tâm.</p>
+            <div>
+              <button class="btn-primary" onclick="window.location.hash = '#/rooms'"><i class="fa-solid fa-calendar-check"></i> Đặt Phòng Ngay</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Highlights Grid -->
+        <div class="glass-card">
+          <h2 style="margin-bottom: 24px; text-align: center;">Dịch Vụ & Tiện Ích Nổi Bật</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <i class="fa-solid fa-spa" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <h3>Royal Spa</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Trị liệu thảo dược thư giãn chuyên sâu từ các chuyên gia hàng đầu Châu Á.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <i class="fa-solid fa-utensils" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <h3>Nhà Hàng 5 Sao</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Hương vị ẩm thực phong phú kết hợp tinh hoa Âu - Á đầy nghệ thuật.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <i class="fa-solid fa-swimming-pool" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <h3>Hồ Bơi Vô Cực</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Hồ bơi chân mây tầng thượng với tầm nhìn panorama ôm trọn chân trời.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <i class="fa-solid fa-car-side" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <h3>Đưa Đón VIP</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Xe sang đưa đón sân bay lịch lãm, an toàn và chuyên nghiệp nhất.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Rooms Preview -->
+        <div>
+          <h2 style="margin-bottom: 24px; text-align: left;">Căn Hộ Nổi Bật & Được Đặt Nhiều</h2>
+          <div class="rooms-grid" id="featured-rooms-list"></div>
+        </div>
+
+        <!-- Promotional Promotions Card -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;" id="promo-contact-row">
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:16px;">
+            <h3>Chương Trình Khuyến Mãi Hot</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;" id="home-promo-list">
+              <!-- JS Injected Promo details -->
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="glass-card">
+            <h3>Liên Hệ & Góp Ý</h3>
+            <form id="contact-form" style="display:flex; flex-direction:column; gap:12px; margin-top:16px;" onsubmit="app.handleContact(event)">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <input type="text" placeholder="Họ và tên *" required id="contact-name" style="background:var(--bg-app); border:1px solid var(--border-color); padding:10px 14px; border-radius:var(--radius-sm); color:var(--text-main);">
+                <input type="email" placeholder="Email *" required id="contact-email" style="background:var(--bg-app); border:1px solid var(--border-color); padding:10px 14px; border-radius:var(--radius-sm); color:var(--text-main);">
+              </div>
+              <input type="tel" placeholder="Số điện thoại" id="contact-phone" style="background:var(--bg-app); border:1px solid var(--border-color); padding:10px 14px; border-radius:var(--radius-sm); color:var(--text-main);">
+              <textarea placeholder="Nội dung liên hệ hoặc yêu cầu tư vấn..." rows="3" required id="contact-message" style="background:var(--bg-app); border:1px solid var(--border-color); padding:10px 14px; border-radius:var(--radius-sm); color:var(--text-main); font-family:inherit;"></textarea>
+              <button class="btn-primary" type="submit" style="align-self:flex-start;">Gửi Thư Liên Hệ</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ROOM DIRECTORY VIEW -->
+      <section id="view-rooms" class="page-section">
+        <!-- Search, filter panel -->
+        <div class="search-panel">
+          <div class="search-field">
+            <label for="search-checkin">Ngày nhận phòng</label>
+            <input type="date" id="search-checkin">
+          </div>
+          <div class="search-field">
+            <label for="search-checkout">Ngày trả phòng</label>
+            <input type="date" id="search-checkout">
+          </div>
+          <div class="search-field">
+            <label for="search-guests">Số lượng khách</label>
+            <select id="search-guests">
+              <option value="1">1 Khách</option>
+              <option value="2" selected>2 Khách</option>
+              <option value="3">3 Khách</option>
+              <option value="4">4+ Khách</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="search-type">Loại phòng</label>
+            <select id="search-type">
+              <option value="all">Tất cả loại phòng</option>
+              <!-- JS populated options -->
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="search-price">Giá tối đa (đêm)</label>
+            <select id="search-price">
+              <option value="all">Tất cả mức giá</option>
+              <option value="1000000">Dưới 1,000,000đ</option>
+              <option value="2000000">Dưới 2,000,000đ</option>
+              <option value="3000000">Dưới 3,000,000đ</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="app.filterRooms()" style="height:46px; width:100%; display:flex; justify-content:center;"><i class="fa-solid fa-magnifying-glass"></i> Tìm</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 240px 1fr; gap: 32px;" id="rooms-layout-row">
+          <!-- Sidebar Filters -->
+          <div class="glass-card" style="align-self: start; display: flex; flex-direction: column; gap: 20px;">
+            <h4>Bộ Lọc Nâng Cao</h4>
+            
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <p style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">TIỆN NGHI PHÒNG</p>
+              <div id="filter-amenities-list" style="display:flex; flex-direction:column; gap:8px;">
+                <!-- JS Populated Checkboxes -->
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <p style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">SỐ GIƯỜNG</p>
+              <select id="filter-beds" style="background:var(--bg-app); border:1px solid var(--border-color); padding:10px; border-radius:var(--radius-sm); color:var(--text-main);" onchange="app.filterRooms()">
+                <option value="all">Mọi loại giường</option>
+                <option value="King">Giường King</option>
+                <option value="Đôi">Giường Đôi</option>
+              </select>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <p style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">TRẠNG THÁI PHÒNG</p>
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                <input type="checkbox" id="filter-vacancy-only" onchange="app.filterRooms()"> Chỉ hiện phòng trống
+              </label>
+            </div>
+            
+            <button class="btn-secondary" onclick="app.resetRoomFilters()">Đặt lại bộ lọc</button>
+          </div>
+
+          <!-- Rooms Grid List -->
+          <div>
+            <div class="rooms-grid" id="main-rooms-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ROOM DETAIL VIEW -->
+      <section id="view-room-detail" class="page-section">
+        <div>
+          <button class="btn-secondary" onclick="window.location.hash = '#/rooms'"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách</button>
+        </div>
+
+        <div class="room-details-container">
+          <!-- Left side: Photos and details -->
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <div class="room-photos-gallery" id="detail-gallery">
+              <!-- JS Injected Images -->
+            </div>
+
+            <div class="glass-card" style="display:flex; flex-direction:column; gap:16px;">
+              <h2 id="detail-room-name">Tên Loại Phòng</h2>
+              <div class="room-specs">
+                <span id="detail-spec-size"><i class="fa-solid fa-expand"></i> 0 m²</span>
+                <span id="detail-spec-capacity"><i class="fa-solid fa-users"></i> 0 Người lớn</span>
+                <span id="detail-spec-beds"><i class="fa-solid fa-bed"></i> Loại giường</span>
+              </div>
+              <hr style="border:none; border-top:1px solid var(--border-color);">
+              <h3>Mô Tả Phòng</h3>
+              <p id="detail-description" style="color:var(--text-muted); line-height:1.6;"></p>
+              
+              <h3>Tiện Nghi Đính Kèm</h3>
+              <div class="amenity-list" id="detail-amenities">
+                <!-- JS Injected -->
+              </div>
+              
+              <h3>Chính Sách Hủy Phòng & Quy Định</h3>
+              <p id="detail-policy" style="color:var(--text-muted); font-size:0.9rem;"></p>
+            </div>
+
+            <!-- Review section -->
+            <div class="glass-card" style="display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>Đánh Giá & Nhận Xét</h3>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span id="detail-avg-rating" style="font-size:1.4rem; font-weight:800; color:var(--accent);">5.0</span>
+                  <div class="stars-container" id="detail-avg-stars"></div>
+                  <span id="detail-total-reviews" style="font-size:0.85rem; color:var(--text-muted);">(1 đánh giá)</span>
+                </div>
+              </div>
+              <div id="detail-reviews-list" style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+                <!-- JS Injected Reviews -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Booking flow widget -->
+          <div class="glass-card booking-widget" style="display:flex; flex-direction:column; gap:20px; position:sticky; top:32px;">
+            <h3>Đặt Căn Hộ Này</h3>
+            <div id="booking-widget-room-info" style="display:flex; align-items:center; gap:12px;">
+              <!-- JS Filled -->
+            </div>
+            
+            <form id="booking-form" onsubmit="app.handleBookingSubmit(event)" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Phòng Trống Khả Dụng</label>
+                <select id="booking-room-select" required style="padding:10px 14px;">
+                  <!-- Room numbers -->
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Ngày Nhận Phòng</label>
+                <input type="date" id="booking-checkin" required onchange="app.calculateBookingEstimate()">
+              </div>
+              
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Ngày Trả Phòng</label>
+                <input type="date" id="booking-checkout" required onchange="app.calculateBookingEstimate()">
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Số Khách Lưu Trú</label>
+                <select id="booking-guests" required style="padding:10px 14px;">
+                  <option value="1">1 Khách</option>
+                  <option value="2">2 Khách</option>
+                  <option value="3">3 Khách</option>
+                  <option value="4">4 Khách</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Mã Khuyến Mãi (Nếu có)</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="booking-promo" placeholder="Ví dụ: WELCOME10" style="padding:10px; text-transform:uppercase;">
+                  <button type="button" class="btn-secondary" onclick="app.applyPromoCode()" style="padding:10px 14px;">Áp dụng</button>
+                </div>
+                <span id="booking-promo-msg" style="font-size:0.75rem; display:none;"></span>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Yêu cầu đặc biệt</label>
+                <textarea id="booking-notes" placeholder="Ví dụ: tầng cao, nôi em bé, phòng không hút thuốc..." rows="2" style="padding:10px 14px; font-family:inherit;"></textarea>
+              </div>
+
+              <hr style="border:none; border-top:1px solid var(--border-color);">
+
+              <!-- Cost breakdown -->
+              <div style="display:flex; flex-direction:column; gap:8px; font-size:0.9rem;" id="booking-cost-breakdown">
+                <div style="display:flex; justify-content:space-between;">
+                  <span>Tiền phòng (<span id="calc-nights">0</span> đêm)</span>
+                  <span id="calc-subtotal">0đ</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; color:var(--color-maintenance);" id="calc-promo-row">
+                  <span>Giảm giá</span>
+                  <span id="calc-promo-discount">-0đ</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span>Thuế & Phí (10%)</span>
+                  <span id="calc-tax">0đ</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; color:var(--primary); margin-top:8px;">
+                  <span>TỔNG CỘNG</span>
+                  <span id="calc-grandtotal">0đ</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" style="justify-content:center; padding:12px;"><i class="fa-solid fa-credit-card"></i> Xác Nhận Đặt Phòng</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CUSTOMER PORTAL VIEW -->
+      <section id="view-customer-dashboard" class="page-section">
+        <div class="dashboard-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Tổng Đơn Đặt</span>
+              <span class="stat-val" id="cust-stat-total">0</span>
+            </div>
+            <div class="stat-icon"><i class="fa-solid fa-receipt"></i></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Phòng Đang Lưu Trú</span>
+              <span class="stat-val" id="cust-stat-active" style="color:var(--color-inuse);">0</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-inuse); background:rgba(245,158,11,0.15);"><i class="fa-solid fa-door-open"></i></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Đã Thanh Toán</span>
+              <span class="stat-val" id="cust-stat-paid" style="color:var(--color-vacant);">0đ</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-vacant); background:rgba(16,185,129,0.15);"><i class="fa-solid fa-wallet"></i></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:32px;" id="customer-grid-rows">
+          <!-- Active orders -->
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:16px;">
+            <h3>Lịch Sử Đặt Phòng Gần Đây</h3>
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Mã Đơn</th>
+                    <th>Phòng</th>
+                    <th>Thời Gian Lưu Trú</th>
+                    <th>Tổng Tiền</th>
+                    <th>Trạng Thái</th>
+                    <th>Thao Tác</th>
+                  </tr>
+                </thead>
+                <tbody id="customer-bookings-tbody">
+                  <!-- JS Injected bookings -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Favorites side panel -->
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:16px; align-self:start;">
+            <h3>Phòng Yêu Thích</h3>
+            <div id="customer-favorites-list" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- JS Injected Room favorites list -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAVORITES DIRECT VIEW -->
+      <section id="view-favorites" class="page-section">
+        <h3>Các Căn Phòng Bạn Đã Lưu Yêu Thích</h3>
+        <div class="rooms-grid" id="favorites-rooms-list" style="margin-top:16px;"></div>
+      </section>
+
+      <!-- 6. HISTORY DIRECT VIEW -->
+      <section id="view-history" class="page-section">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3>Lịch Sử Đặt Phòng Toàn Bộ</h3>
+            <div>
+              <select id="history-filter-status" onchange="app.renderFullHistory()" style="background:var(--bg-app); border:1px solid var(--border-color); padding:8px 12px; border-radius:var(--radius-sm); color:var(--text-main);">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="pending">Chờ xác nhận</option>
+                <option value="confirmed">Đã xác nhận</option>
+                <option value="in-use">Đang lưu trú</option>
+                <option value="completed">Đã hoàn thành</option>
+                <option value="cancelled">Đã hủy</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Mã Đơn</th>
+                  <th>Phòng</th>
+                  <th>Nhận Phòng</th>
+                  <th>Trả Phòng</th>
+                  <th>Tổng Tiền</th>
+                  <th>Trạng Thái</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="history-full-tbody">
+                <!-- Injected full bookings -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CUSTOMER PROFILE VIEW -->
+      <section id="view-profile" class="page-section">
+        <div class="profile-layout">
+          <!-- Avatar details card -->
+          <div class="glass-card profile-avatar-card">
+            <img id="profile-avatar-img" src="" alt="Avatar">
+            <h3 id="profile-card-name">Tên khách hàng</h3>
+            <p id="profile-card-email" style="color:var(--text-muted); font-size:0.9rem;"></p>
+            <span class="status-badge status-active">Tài Khoản Hoạt Động</span>
+          </div>
+
+          <!-- Edit inputs card -->
+          <div style="display:flex; flex-direction:column; gap:32px;">
+            <div class="glass-card">
+              <h3 style="margin-bottom:20px;">Cập Nhật Thông Tin Cá Nhân</h3>
+              <form id="profile-update-form" onsubmit="app.handleProfileUpdate(event)">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                  <div class="form-group">
+                    <label>Họ và Tên</label>
+                    <input type="text" id="profile-name" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Số Điện Thoại</label>
+                    <input type="tel" id="profile-phone" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Địa Chỉ</label>
+                  <input type="text" id="profile-address">
+                </div>
+                <button class="btn-primary" type="submit">Lưu Thay Đổi</button>
+              </form>
+            </div>
+
+            <div class="glass-card">
+              <h3 style="margin-bottom:20px;">Đổi Mật Khẩu Bảo Mật</h3>
+              <form id="password-change-form" onsubmit="app.handlePasswordChange(event)">
+                <div class="form-group">
+                  <label>Mật Khẩu Hiện Tại</label>
+                  <input type="password" id="pw-old" required>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                  <div class="form-group">
+                    <label>Mật Khẩu Mới</label>
+                    <input type="password" id="pw-new" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Xác Nhận Mật Khẩu Mới</label>
+                    <input type="password" id="pw-confirm" required>
+                  </div>
+                </div>
+                <button class="btn-primary" type="submit">Cập Nhật Mật Khẩu</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. STAFF DASHBOARD OPERATIONS -->
+      <section id="view-staff-dashboard" class="page-section">
+        <div class="dashboard-grid">
+          <div class="glass-card stat-card" style="border-left: 4px solid var(--color-booked);">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Đơn Chờ Xác Nhận</span>
+              <span class="stat-val" id="staff-stat-pending" style="color:var(--color-booked);">0</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-booked); background:var(--color-booked-light);"><i class="fa-solid fa-clock"></i></div>
+          </div>
+          <div class="glass-card stat-card" style="border-left: 4px solid var(--color-inuse);">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Đang Lưu Trú</span>
+              <span class="stat-val" id="staff-stat-inuse" style="color:var(--color-inuse);">0</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-inuse); background:var(--color-inuse-light);"><i class="fa-solid fa-user-tag"></i></div>
+          </div>
+          <div class="glass-card stat-card" style="border-left: 4px solid var(--color-vacant);">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Phòng Còn Trống</span>
+              <span class="stat-val" id="staff-stat-vacant" style="color:var(--color-vacant);">0</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-vacant); background:var(--color-vacant-light);"><i class="fa-solid fa-circle-check"></i></div>
+          </div>
+        </div>
+
+        <!-- Bookings Management -->
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3>Quản Lý Đơn Đặt Phòng Nghiệp Vụ</h3>
+            <div style="display:flex; gap:12px;">
+              <input type="text" id="staff-search-booking" placeholder="Tìm theo Mã Đơn / Khách hàng..." oninput="app.renderStaffBookings()" style="background:var(--bg-app); border:1px solid var(--border-color); padding:8px 14px; border-radius:var(--radius-sm); color:var(--text-main); width: 250px;">
+              <select id="staff-filter-status" onchange="app.renderStaffBookings()" style="background:var(--bg-app); border:1px solid var(--border-color); padding:8px 12px; border-radius:var(--radius-sm); color:var(--text-main);">
+                <option value="all">Tất cả đơn đặt</option>
+                <option value="pending" selected>Đang chờ duyệt</option>
+                <option value="confirmed">Đã xác nhận</option>
+                <option value="in-use">Đang ở</option>
+                <option value="completed">Hoàn thành</option>
+                <option value="cancelled">Đã hủy</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Mã Đơn</th>
+                  <th>Khách Hàng</th>
+                  <th>Phòng</th>
+                  <th>Ngày Nhận / Trả</th>
+                  <th>Tổng Tiền</th>
+                  <th>Trạng Thái</th>
+                  <th>Hành Động</th>
+                </tr>
+              </thead>
+              <tbody id="staff-bookings-tbody">
+                <!-- JS Injected bookings -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. STAFF ROOM STATE MATRIX -->
+      <section id="view-staff-matrix" class="page-section">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <div>
+              <h3>Sơ Đồ Phòng Khách Sạn</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Cập nhật tình trạng dọn dẹp, bảo trì hoặc đặt giường trực tiếp.</p>
+            </div>
+            <!-- Legend Indicators -->
+            <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.8rem; font-weight:600;">
+              <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--color-vacant);"></span>Trống</span>
+              <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--color-booked);"></span>Đã đặt</span>
+              <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--color-inuse);"></span>Đang ở</span>
+              <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--color-cleaning);"></span>Dọn dẹp</span>
+              <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--color-maintenance);"></span>Bảo trì</span>
+            </div>
+          </div>
+          
+          <div class="matrix-grid" id="staff-matrix-grid">
+            <!-- JS Injected matrix rooms cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. STAFF BOOKINGS CALENDAR -->
+      <section id="view-staff-calendar" class="page-section">
+        <div class="calendar-view">
+          <div class="calendar-header">
+            <h3>Lịch Trình Chi Tiết Các Phòng</h3>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">Xem chi tiết 14 ngày tới để điều phối phòng tối ưu</span>
+          </div>
+          <div class="calendar-grid-timeline" id="staff-calendar-container">
+            <!-- JS Injected Timeline calendar grid -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. ADMIN ANALYTICS DASHBOARD -->
+      <section id="view-admin-dashboard" class="page-section">
+        <!-- Stat widgets -->
+        <div class="dashboard-grid">
+          <div class="glass-card stat-card" style="border-bottom: 4px solid var(--primary);">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Doanh Thu Đã Thực Thu</span>
+              <span class="stat-val" id="admin-stat-revenue" style="color:var(--primary);">0đ</span>
+            </div>
+            <div class="stat-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+          </div>
+          <div class="glass-card stat-card" style="border-bottom: 4px solid var(--color-inuse);">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Tỷ Lệ Lấp Đầy Phòng</span>
+              <span class="stat-val" id="admin-stat-occupancy" style="color:var(--color-inuse);">0%</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-inuse); background:var(--color-inuse-light);"><i class="fa-solid fa-percent"></i></div>
+          </div>
+          <div class="glass-card stat-card" style="border-bottom: 4px solid var(--color-vacant);">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Khách Hàng Đăng Ký</span>
+              <span class="stat-val" id="admin-stat-customers" style="color:var(--color-vacant);">0</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-vacant); background:var(--color-vacant-light);"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <div class="glass-card stat-card" style="border-bottom: 4px solid var(--color-booked);">
+            <div class="stat-info">
+              <span style="color:var(--text-muted); font-size:0.85rem;">Đơn Hàng Thành Công</span>
+              <span class="stat-val" id="admin-stat-bookings" style="color:var(--color-booked);">0</span>
+            </div>
+            <div class="stat-icon" style="color:var(--color-booked); background:var(--color-booked-light);"><i class="fa-solid fa-hotel"></i></div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;" id="admin-charts-row">
+          <div class="glass-card">
+            <h3>Biểu Đồ Xu Hướng Doanh Thu Tháng</h3>
+            <div class="chart-container" style="margin-top:20px;">
+              <canvas id="chart-revenue-trend"></canvas>
+            </div>
+          </div>
+          <div class="glass-card">
+            <h3>Doanh Thu Theo Dịch Vụ</h3>
+            <div class="chart-container" style="margin-top:20px;">
+              <canvas id="chart-services-share"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. ADMIN ROOMS / CATEGORY MANAGEMENT -->
+      <section id="view-admin-rooms" class="page-section">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>Danh Mục Loại Phòng & Căn Hộ Chi Tiết</h3>
+          <div style="display:flex; gap:12px;">
+            <button class="btn-primary" onclick="app.openAdminCrudModal('room-type')"><i class="fa-solid fa-folder-plus"></i> Thêm Loại Phòng</button>
+            <button class="btn-primary" onclick="app.openAdminCrudModal('room')"><i class="fa-solid fa-circle-plus"></i> Thêm Phòng Mới</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr; gap:32px;">
+          <!-- Room Types list -->
+          <div class="glass-card">
+            <h3 style="margin-bottom:16px;">Các Hạng Loại Phòng Đang Kinh Doanh</h3>
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Mã</th>
+                    <th>Tên Loại</th>
+                    <th>Giá / Đêm</th>
+                    <th>Sức Chứa</th>
+                    <th>Giường</th>
+                    <th>Diện Tích</th>
+                    <th>Thao Tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-roomtypes-tbody">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Rooms list -->
+          <div class="glass-card">
+            <h3 style="margin-bottom:16px;">Danh Sách Số Phòng Trực Thuộc</h3>
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Số Phòng</th>
+                    <th>Mã Loại</th>
+                    <th>Tên Loại</th>
+                    <th>Giá / Đêm</th>
+                    <th>Trạng Thái</th>
+                    <th>Thao Tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-rooms-tbody">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. ADMIN SERVICES CATALOGUE -->
+      <section id="view-admin-services" class="page-section">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>Quản Lý Danh Mục Dịch Vụ Phát Sinh</h3>
+          <button class="btn-primary" onclick="app.openAdminCrudModal('service')"><i class="fa-solid fa-plus"></i> Thêm Dịch Vụ Mới</button>
+        </div>
+
+        <div class="glass-card">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Tên Dịch Vụ</th>
+                  <th>Đơn Giá</th>
+                  <th>Đơn Vị Tính</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-services-tbody">
+                <!-- JS Injected services -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. ADMIN USER DATABASE -->
+      <section id="view-admin-users" class="page-section">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3>Quản Lý Danh Sách Thành Viên Hệ Thống</h3>
+            <div style="display:flex; gap:12px;">
+              <input type="text" id="admin-search-user" placeholder="Tìm tên, email, sđt..." oninput="app.renderAdminUsers()" style="background:var(--bg-app); border:1px solid var(--border-color); padding:8px 14px; border-radius:var(--radius-sm); color:var(--text-main); width: 250px;">
+              <button class="btn-primary" onclick="app.openAdminCrudModal('user')"><i class="fa-solid fa-user-plus"></i> Thêm Nhân Viên / Admin</button>
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Ảnh</th>
+                  <th>Họ Tên</th>
+                  <th>Email</th>
+                  <th>Điện Thoại</th>
+                  <th>Vai Trò</th>
+                  <th>Trạng Thái</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody">
+                <!-- JS Injected users -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. ADMIN SYSTEM CONFIGURATION -->
+      <section id="view-admin-settings" class="page-section">
+        <div class="glass-card" style="max-width:700px;">
+          <h3 style="margin-bottom:24px;">Cấu Hình Hệ Thống Chung</h3>
+          <form id="admin-settings-form" onsubmit="app.handleSettingsUpdate(event)" style="display:flex; flex-direction:column; gap:20px;">
+            <div class="form-group">
+              <label>Tên Khách Sạn</label>
+              <input type="text" id="settings-hotel-name" required>
+            </div>
+            <div class="form-group">
+              <label>Địa Chỉ</label>
+              <input type="text" id="settings-address" required>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+              <div class="form-group">
+                <label>Điện Thoại</label>
+                <input type="text" id="settings-phone" required>
+              </div>
+              <div class="form-group">
+                <label>Email Liên Hệ</label>
+                <input type="email" id="settings-email" required>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+              <div class="form-group">
+                <label>Giờ Nhận Phòng (Check-in)</label>
+                <input type="time" id="settings-checkin" required>
+              </div>
+              <div class="form-group">
+                <label>Giờ Trả Phòng (Check-out)</label>
+                <input type="time" id="settings-checkout" required>
+              </div>
+              <div class="form-group">
+                <label>Thuế VAT (%)</label>
+                <input type="number" id="settings-tax" min="0" max="50" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Chính Sách Hủy Phòng & Hoàn Tiền</label>
+              <textarea id="settings-refund-rules" rows="3" style="font-family:inherit;"></textarea>
+            </div>
+            
+            <button class="btn-primary" type="submit" style="align-self:flex-start;">Lưu Cấu Hình Mới</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 16. ADMIN AUDIT SECURITY LOGS -->
+      <section id="view-admin-logs" class="page-section">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3>Nhật Ký Thao Tác Hệ Thống (Audit Logs)</h3>
+            <button class="btn-secondary" onclick="app.clearAuditLogs()"><i class="fa-solid fa-trash-can"></i> Xóa log cũ</button>
+          </div>
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Thời Gian</th>
+                  <th>Người Thực Hiện</th>
+                  <th>Vai Trò</th>
+                  <th>Hành Động</th>
+                  <th>Chi Tiết</th>
+                </tr>
+              </thead>
+              <tbody id="admin-logs-tbody">
+                <!-- JS Injected logs -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. AUTHENTICATION (LOGIN & REGISTRATION) -->
+      <section id="view-auth" class="page-section">
+        <div class="auth-container">
+          <!-- Sign in Card -->
+          <div class="glass-card auth-card" id="auth-login-card">
+            <div class="auth-header">
+              <h1>Đăng Nhập</h1>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Truy cập tài khoản Aura Luxury Hotel</p>
+            </div>
+            
+            <form onsubmit="app.handleLogin(event)" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Địa chỉ Email</label>
+                <input type="email" id="login-email" required placeholder="nhapemail@example.com">
+              </div>
+              
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Mật Khẩu</label>
+                <input type="password" id="login-password" required placeholder="••••••••">
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem;">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="checkbox" id="login-remember"> Ghi nhớ đăng nhập
+                </label>
+              </div>
+
+              <button type="submit" class="btn-primary" style="justify-content:center; padding:12px; font-size:1rem;"><i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập</button>
+            </form>
+
+            <div style="text-align:center; font-size:0.85rem;">
+              <span style="color:var(--text-muted);">Chưa có tài khoản?</span> 
+              <a href="javascript:void(0)" onclick="app.toggleAuthCard('register')" style="color:var(--primary); font-weight:600;">Đăng ký ngay</a>
+            </div>
+            
+            <div style="border-top:1px solid var(--border-color); padding-top:16px; text-align:center; font-size:0.8rem; color:var(--text-muted);">
+              <p>Tài khoản Test nhanh:</p>
+              <p>Khách hàng: <strong>khachhang@gmail.com</strong> / 123456</p>
+              <p>Nhân viên: <strong>nhanvien@gmail.com</strong> / 123456</p>
+              <p>Quản lý/Admin: <strong>quanly@gmail.com</strong> / 123456</p>
+            </div>
+          </div>
+
+          <!-- Sign up Card -->
+          <div class="glass-card auth-card" id="auth-register-card" style="display:none;">
+            <div class="auth-header">
+              <h1>Đăng Ký Thành Viên</h1>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Tạo tài khoản để nhận nhiều ưu đãi đặt phòng</p>
+            </div>
+            
+            <form onsubmit="app.handleRegister(event)" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Họ và Tên *</label>
+                <input type="text" id="reg-name" required placeholder="Nguyễn Văn A">
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Địa chỉ Email *</label>
+                <input type="email" id="reg-email" required placeholder="emailcuaban@gmail.com">
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Số Điện Thoại *</label>
+                <input type="tel" id="reg-phone" required placeholder="0901234567">
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Địa Chỉ Thường Trú</label>
+                <input type="text" id="reg-address" placeholder="Quận 1, TP. Hồ Chí Minh">
+              </div>
+              
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Mật Khẩu *</label>
+                <input type="password" id="reg-password" required placeholder="Tối thiểu 6 ký tự">
+              </div>
+
+              <button type="submit" class="btn-primary" style="justify-content:center; padding:12px; font-size:1rem;"><i class="fa-solid fa-user-plus"></i> Đăng Ký Tài Khoản</button>
+            </form>
+
+            <div style="text-align:center; font-size:0.85rem;">
+              <span style="color:var(--text-muted);">Đã có tài khoản?</span> 
+              <a href="javascript:void(0)" onclick="app.toggleAuthCard('login')" style="color:var(--primary); font-weight:600;">Đăng nhập</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- INTERACTIVE MODAL OVERLAYS -->
+
+  <!-- Modal 1: Booking Finalization Modal (Customer Checkout popup) -->
+  <div class="modal-overlay" id="modal-booking-confirm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Xác nhận Đơn Đặt Phòng</h3>
+        <button class="modal-close-btn" onclick="app.closeModal('modal-booking-confirm')">&times;</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <p>Vui lòng xác thực thông tin đặt phòng trước khi lưu hệ thống:</p>
+        <div class="glass-card" style="display:flex; flex-direction:column; gap:8px; font-size:0.9rem; background:var(--bg-app);">
+          <p><strong>Loại phòng:</strong> <span id="confirm-room-type">Standard</span></p>
+          <p><strong>Số phòng bố trí:</strong> <span id="confirm-room-num">101</span></p>
+          <p><strong>Khách hàng:</strong> <span id="confirm-cust-name">Khách hàng</span></p>
+          <p><strong>Liên hệ:</strong> <span id="confirm-cust-phone">0987</span></p>
+          <p><strong>Ngày nhận:</strong> <span id="confirm-checkin">01/01/2026</span></p>
+          <p><strong>Ngày trả:</strong> <span id="confirm-checkout">02/01/2026</span></p>
+          <p><strong>Số đêm ở:</strong> <span id="confirm-nights">1</span> đêm</p>
+          <p><strong>Tổng thanh toán dự kiến:</strong> <span id="confirm-total" style="font-weight:800; color:var(--primary);">0đ</span></p>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted);">* Bằng việc nhấn Xác Nhận, bạn đồng ý với chính sách thanh toán và hủy phòng của khách sạn.</p>
+        <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:12px;">
+          <button class="btn-secondary" onclick="app.closeModal('modal-booking-confirm')">Quay lại sửa</button>
+          <button class="btn-primary" onclick="app.commitBooking()">Xác Nhận & Đặt Phòng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Staff Booking Handler (Check-in, Add Services, Billing Actions) -->
+  <div class="modal-overlay" id="modal-staff-booking">
+    <div class="modal-content" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3>Điều Phối & Phục Vụ Phòng: <span id="staff-booking-id">B1001</span></h3>
+        <button class="modal-close-btn" onclick="app.closeModal('modal-staff-booking')">&times;</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; font-size:0.9rem;" class="glass-card">
+          <div>
+            <p><strong>Khách hàng:</strong> <span id="sb-cust-name">-</span></p>
+            <p><strong>Điện thoại:</strong> <span id="sb-cust-phone">-</span></p>
+            <p><strong>Nhận phòng:</strong> <span id="sb-checkin">-</span></p>
+            <p><strong>Trả phòng:</strong> <span id="sb-checkout">-</span></p>
+          </div>
+          <div>
+            <p><strong>Số phòng:</strong> <span id="sb-room-num">-</span></p>
+            <p><strong>Hạng phòng:</strong> <span id="sb-room-type">-</span></p>
+            <p><strong>Yêu cầu đặc biệt:</strong> <span id="sb-notes">-</span></p>
+            <p><strong>Trạng thái:</strong> <span id="sb-status-badge">-</span></p>
+          </div>
+        </div>
+
+        <!-- Role Action Area: Check-in, Add services, Check-out -->
+        <div id="staff-action-box" class="glass-card" style="background:var(--primary-light); border-color:var(--primary-glow); display:flex; flex-direction:column; gap:12px;">
+          <h4 style="color:var(--primary);"><i class="fa-solid fa-wand-magic-sparkles"></i> Nghiệp Vụ Nhân Viên</h4>
+          
+          <!-- Check-in flow inputs -->
+          <div id="sb-action-checkin" style="display:none; flex-direction:column; gap:12px;">
+            <p>Khách đã đến nhận phòng. Vui lòng kiểm tra giấy tờ tùy thân (CCCD/Passport) trước khi xác nhận.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <input type="text" id="sb-id-card" placeholder="Số CCCD / Hộ Chiếu *" required style="background:var(--bg-card); border:1px solid var(--border-color); padding:10px; border-radius:var(--radius-sm); color:var(--text-main);">
+              <input type="number" id="sb-actual-guests" placeholder="Số khách thực tế nhận phòng *" required style="background:var(--bg-card); border:1px solid var(--border-color); padding:10px; border-radius:var(--radius-sm); color:var(--text-main);">
+            </div>
+            <button class="btn-primary" onclick="app.staffCheckin()" style="align-self:flex-start;"><i class="fa-solid fa-key"></i> Xác Nhận Check-in</button>
+          </div>
+
+          <!-- Active in-use actions: Add services, trigger check-out -->
+          <div id="sb-action-active" style="display:none; flex-direction:column; gap:16px;">
+            <div>
+              <p><strong>Dịch vụ phụ trội đã dùng:</strong></p>
+              <div id="sb-services-list" style="display:flex; flex-direction:column; gap:6px; margin:8px 0;">
+                <!-- Table lists -->
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border-color); padding-top:12px;">
+              <p><strong>Thêm dịch vụ phát sinh tại phòng:</strong></p>
+              <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:10px; margin-top:8px; align-items:center;">
+                <select id="sb-add-service-select" style="background:var(--bg-card); border:1px solid var(--border-color); padding:10px; border-radius:var(--radius-sm); color:var(--text-main);">
+                  <!-- Populated from services list -->
+                </select>
+                <input type="number" id="sb-add-service-qty" value="1" min="1" style="background:var(--bg-card); border:1px solid var(--border-color); padding:10px; border-radius:var(--radius-sm); color:var(--text-main);">
+                <button class="btn-secondary" onclick="app.staffAddService()"><i class="fa-solid fa-plus"></i> Thêm</button>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border-color); padding-top:16px; display:flex; gap:12px;">
+              <button class="btn-primary" onclick="app.openCheckoutInvoice()" style="background:var(--color-inuse); border-color:var(--color-inuse);"><i class="fa-solid fa-cash-register"></i> Tiến Hành Check-out & Tính Tiền</button>
+            </div>
+          </div>
+
+          <!-- Pending Confirm Actions -->
+          <div id="sb-action-pending" style="display:none; display:flex; gap:12px;">
+            <button class="btn-primary" onclick="app.staffConfirmBooking()"><i class="fa-solid fa-circle-check"></i> Phê Duyệt Đơn Đặt</button>
+            <button class="btn-secondary" onclick="app.openCancelBookingModal()" style="border-color:var(--color-maintenance); color:var(--color-maintenance);"><i class="fa-solid fa-rectangle-xmark"></i> Từ Chối Đơn</button>
+          </div>
+
+          <!-- Completed/Cancelled status display -->
+          <div id="sb-action-closed" style="display:none;">
+            <p style="color:var(--text-muted); font-style:italic;">Đơn đặt phòng này đã hoàn tất hoặc bị hủy. Không thể thực hiện nghiệp vụ phục vụ.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn-secondary" onclick="app.closeModal('modal-staff-booking')">Đóng cửa sổ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Cancellation Modal (Ask for cancel reason) -->
+  <div class="modal-overlay" id="modal-cancel-booking" style="z-index: 1100;">
+    <div class="modal-content" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3>Hủy Đơn Đặt Phòng</h3>
+        <button class="modal-close-btn" onclick="app.closeModal('modal-cancel-booking')">&times;</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <p id="cancel-refund-notice">Tính toán phí hủy dựa trên mốc thời gian...</p>
+        <div class="form-group">
+          <label>Lý do hủy đơn *</label>
+          <textarea id="cancel-reason-input" rows="3" required placeholder="Vui lòng cung cấp lý do hủy để tiếp tục..." style="font-family:inherit;"></textarea>
+        </div>
+        <div style="display:flex; gap:12px; justify-content:flex-end;">
+          <button class="btn-secondary" onclick="app.closeModal('modal-cancel-booking')">Hủy bỏ</button>
+          <button class="btn-primary" onclick="app.commitCancelBooking()" style="background:var(--color-maintenance);">Xác Nhận Hủy Phòng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Check-out Invoice Sheet (Receipt display & Mock PDF Print) -->
+  <div class="modal-overlay" id="modal-invoice-sheet">
+    <div class="modal-content" style="max-width: 700px; padding: 40px;" id="printable-invoice-area">
+      <!-- Invoice Logo & Header -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid var(--border-color); padding-bottom:20px; margin-bottom:20px;">
+        <div>
+          <h2 style="font-family:var(--font-heading); font-size:1.6rem; color:var(--primary);"><i class="fa-solid fa-hotel"></i> Aura Luxury Hotel</h2>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">123 Trần Hưng Đạo, Quận 1, TPHCM | ĐT: 028 3829 1234</p>
+        </div>
+        <div style="text-align:right;">
+          <h2 style="font-family:var(--font-heading); font-size:1.6rem; text-transform:uppercase;">Hóa Đơn Thanh Toán</h2>
+          <p style="font-size:0.85rem; margin-top:4px;">Mã đơn: <strong id="inv-booking-id">B1001</strong></p>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Ngày xuất: <span id="inv-date">01/01/2026</span></p>
+        </div>
+      </div>
+
+      <!-- Customer Detail -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; font-size:0.85rem;">
+        <div>
+          <p style="color:var(--text-muted); font-weight:600;">KHÁCH HÀNG:</p>
+          <p style="font-size:1rem; font-weight:700;" id="inv-cust-name">Lê Khách Hàng</p>
+          <p id="inv-cust-phone">SĐT: 0987654321</p>
+          <p id="inv-cust-email">Email: khachhang@gmail.com</p>
+        </div>
+        <div style="text-align:right;">
+          <p style="color:var(--text-muted); font-weight:600;">THÔNG TIN PHÒNG:</p>
+          <p style="font-size:1rem; font-weight:700;">Phòng số: <span id="inv-room-num">203</span></p>
+          <p id="inv-room-type">Loại phòng: Deluxe</p>
+          <p>Thời gian lưu trú: <span id="inv-stay-dates">22/07 - 26/07</span> (<span id="inv-nights-count">4</span> đêm)</p>
+        </div>
+      </div>
+
+      <!-- Costs Table -->
+      <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.85rem; margin-bottom:24px;" class="custom-table">
+        <thead>
+          <tr style="background:#f8fafc; border-bottom:1px solid #cbd5e1;">
+            <th style="padding:10px;">Khoản mục</th>
+            <th style="padding:10px; text-align:center;">Số lượng</th>
+            <th style="padding:10px; text-align:right;">Đơn giá</th>
+            <th style="padding:10px; text-align:right;">Thành tiền</th>
+          </tr>
+        </thead>
+        <tbody id="inv-table-tbody">
+          <!-- Room costs + Services -->
+        </tbody>
+      </table>
+
+      <!-- Grand totals -->
+      <div style="display:flex; justify-content:flex-end; font-size:0.9rem; margin-bottom:30px;">
+        <div style="width:280px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Cộng tiền hàng:</span>
+            <span id="inv-subtotal">0đ</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:var(--color-maintenance);" id="inv-discount-row">
+            <span>Khuyến mãi giảm giá:</span>
+            <span id="inv-discount">-0đ</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>Thuế & Phí VAT (10%):</span>
+            <span id="inv-tax">0đ</span>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border-color);">
+          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; color:var(--primary);">
+            <span>TỔNG CỘNG:</span>
+            <span id="inv-grandtotal">0đ</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:var(--color-vacant); font-weight:600;">
+            <span>Đã thanh toán trước:</span>
+            <span id="inv-paid-before">0đ</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-weight:800; border-top:1px dashed var(--border-color); padding-top:6px; font-size:1.1rem; color:var(--color-maintenance);" id="inv-balance-row">
+            <span>Còn lại phải thu:</span>
+            <span id="inv-balance-due">0đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:20px;" class="no-print">
+        <p style="font-size:0.8rem; color:var(--text-muted);">Cảm ơn Quý khách đã tin tưởng và chọn Aura Luxury Hotel!</p>
+        <div style="display:flex; gap:12px;">
+          <button class="btn-secondary" onclick="app.closeModal('modal-invoice-sheet')">Đóng</button>
+          <button class="btn-primary" onclick="app.printInvoice()"><i class="fa-solid fa-print"></i> In Hóa Đơn (PDF)</button>
+          <button class="btn-primary" onclick="app.staffFinalizeCheckout()" style="background:var(--color-vacant); border-color:var(--color-vacant);"><i class="fa-solid fa-circle-check"></i> Xác Nhận Đã Thu Đủ & Trả Phòng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Admin CRUD Dialog (Add/Edit Rooms, Room Types, Services, Users) -->
+  <div class="modal-overlay" id="modal-admin-crud">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="crud-modal-title">Biểu Mẫu Quản Trị Viên</h3>
+        <button class="modal-close-btn" onclick="app.closeModal('modal-admin-crud')">&times;</button>
+      </div>
+      
+      <form id="crud-form" onsubmit="app.handleCrudSubmit(event)" style="display:flex; flex-direction:column; gap:16px;">
+        <input type="hidden" id="crud-type">
+        <input type="hidden" id="crud-id">
+
+        <!-- Dynamic form fields will be injected here by JS depending on crud-type -->
+        <div id="crud-fields-container" style="display:flex; flex-direction:column; gap:16px;"></div>
+
+        <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:12px;">
+          <button type="button" class="btn-secondary" onclick="app.closeModal('modal-admin-crud')">Hủy bỏ</button>
+          <button type="submit" class="btn-primary">Lưu Hệ Thống</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Core Controllers -->
+  <script type="module" src="./js/app.js"></script>
+
 </body>
 </html>
